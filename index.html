@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Richard Saturday – IT Specialist</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --text: #e2e8f0;
+      --accent: #00d4ff;
+      --card: #111827;
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero - Flex centered */
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #0a0e17 100%);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-photo {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--accent);
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 800;
+    }
+
+    .title {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin: 1rem 0;
+    }
+
+    .tagline {
+      font-size: 1.25rem;
+      max-width: 700px;
+      opacity: 0.9;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    h2 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--accent);
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* About Me - Flex */
+    .about-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .about-photo {
+      width: 380px;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      flex-shrink: 0;
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    /* Skills - Flex format (your request) */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 15px 35px rgba(0, 212, 255, 0.15);
+    }
+
+    .skill-image {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      border: 2px solid var(--border);
+    }
+
+    .skill-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    /* Education - Still timeline (looks great with flex inside) */
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: var(--border);
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .entry {
+      margin: 3rem 0;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .entry:nth-child(odd) {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .entry-content {
+      width: 45%;
+      background: var(--card);
+      padding: 1.8rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .entry-content h3 {
+      color: var(--accent);
+    }
+
+    .entry-year {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 22px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      border: 5px solid var(--bg);
+    }
+
+    /* Contact - Flex */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-item {
+      background: var(--card);
+      padding: 1.8rem 2.5rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+      min-width: 240px;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-item i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .contact-item a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      opacity: 0.8;
+    }
+
+    /* Mobile friendly */
+    @media (max-width: 768px) {
+      .about-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+      .about-photo {
+        width: 300px;
+      }
+      .entry, .entry:nth-child(odd) {
+        flex-direction: column;
+        text-align: center;
+      }
+      .entry-content {
+        width: 90%;
+        margin: 2rem auto;
+      }
+      .timeline::before, .dot {
+        left: 20px;
+      }
+      .skill-card {
+        width: 45%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container hero-content">
+      <img src="header.jpg" 
+           alt="Richard Saturday" class="profile-photo">
+      <h1>Richard Saturday</h1>
+      <div class="title">IT Specialist</div>
+      <p class="tagline">Passionate about computers, technology, and solving real-world problems. Based in Kampala, Uganda.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-grid">
+        <img src="PROFILE.jpg" 
+             alt="Richard Saturday" class="about-photo">
+        <div class="about-text">
+          <p>My name is Richard Saturday, and I was born in 2003 in the village of Kyejumba, Rwamukoora Parish, Katooke Subcounty, Kyenjojo District.</p>
+          <p>I grew up in Katooke Rwamukoora with my two parents and my elder brothers and sisters. While growing up, I developed a strong interest in playing football. As soon as I started my education career in 2010 at Rwamukoora Primary School, I started heavily engaging myself in football alongside my studies.</p>
+          <p>In 2024, I moved from Kyenjojo to Kampala to pursue further studies, where I have developed professional IT skills and continued to grow my passion for technology.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <img src="https://images.pexels.com/photos/326424/pexels-photo-326424.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+               alt="Computer being repaired" class="skill-image">
+          <div class="skill-name">Computer Repair & Maintenance</div>
+        </div>
+
+        <div class="skill-card">
+          <img src="https://images.pexels.com/photos/1591060/pexels-photo-1591060.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+               alt="Computer networking" class="skill-image">
+          <div class="skill-name">Computer Networking</div>
+        </div>
+
+        <div class="skill-card">
+          <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+               alt="Graphic design" class="skill-image">
+          <div class="skill-name">Computer & Multimedia Graphics Design</div>
+        </div>
+
+        <div class="skill-card">
+          <img src="https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" 
+               alt="Software development" class="skill-image">
+          <div class="skill-name">Software Development</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education Background</h2>
+      <div class="timeline">
+        <div class="entry">
+          <div class="dot"></div>
+          <div class="entry-content">
+            <h3>Primary Leaving Certificate (PLE)</h3>
+            <p>Rwamukoora Primary School</p>
+            <div class="entry-year">2010 – 2016</div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="dot"></div>
+          <div class="entry-content">
+            <h3>Uganda Certificate of Education (UCE)</h3>
+            <p>Kyenjojo Secondary School<br>(Exams sat in 2021 due to COVID-19 interruption)</p>
+            <div class="entry-year">2017 – 2021</div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="dot"></div>
+          <div class="entry-content">
+            <h3>Uganda Advanced Certificate of Education (UACE)</h3>
+            <p>Kyenjojo Secondary School</p>
+            <div class="entry-year">2022 – 2023</div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="dot"></div>
+          <div class="entry-content">
+            <h3>Further Studies & Skill Development</h3>
+            <p>Kampala (Ongoing)</p>
+            <div class="entry-year">2024 – Present</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <p><a href="tel:078142737">0781 427 737</a></p>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <p><a href="tel:0747932207">0747 932 207</a></p>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <p><a href="mailto:richardsonsaturday@gmail.com">richardsonsaturday@gmail.com</a></p>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <p><a href="mailto:richietechs162@gmail.com">richietechs162@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Richard Saturday – IT Specialist | Kampala, Uganda</p>
+  </footer>
+
+</body>
+</html>
